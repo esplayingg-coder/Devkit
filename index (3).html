@@ -23,7 +23,7 @@
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:#223052;border-radius:8px;border:2px solid #0a0f1a}
-::-webkit-scrollbar-thumb:hover{background:#3a5végét}
+
 ::-webkit-scrollbar-thumb:hover{background:#3a5a94}
 ::-webkit-scrollbar-corner{background:transparent}
 html,body{height:100%}
@@ -847,11 +847,11 @@ function parseYAML(text){
         for(;;){a.push(val());ws();if(t[i]===','){i++;continue}if(t[i]===']'){i++;break}err(num,'Ожидалась «,» или «]» во flow-списке')}return a}
       if(c==='{'){i++;const o={};ws();if(t[i]==='}'){i++;return o}
         for(;;){ws();let k;
-          if(t[i]==='"'||t[i]==="'')k=String(val());
+          if(t[i]==='"'||t[i]==='\'')k=String(val());
           else{let j=i;while(j<t.length&&!/[:,\]}]/.test(t[j]))j++;k=t.slice(i,j).trim();i=j}
           ws();if(t[i]!==':')err(num,'Ожидалось «:» во flow-объекте');i++;
           o[k]=val();ws();if(t[i]===','){i++;continue}if(t[i]==='}'){i++;break}err(num,'Ожидалась «,» или «}» во flow-объекте')}return o}
-      if(c==='"'||c==="''){const q=c;let j=i+1;
+      if(c==='"'||c==='\''){const q=c;let j=i+1;
         for(;j<t.length;j++){const ch=t[j];
           if(q==='"'&&ch==='\\'){j++;continue}
           if(ch===q){if(q==="'"&&t[j+1]==="'"){j++;continue}break}}
@@ -1418,7 +1418,7 @@ defineTool({
     const S=k=>ctx.store.get(k);
     const PRESETS=[
       {id:'email',name:'Email',icon:'user',pattern:'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}',flags:'g'},
-      {id:'url',name:'URL',icon:'link',pattern:'https?:\\/\\/[^\\s<>"\\')\\]]+',flags:'g'},
+      {id:'url',name:'URL',icon:'link',pattern:'https?:\\/\\/[^\\s<>"\')\\]]+',flags:'g'},
       {id:'ipv4',name:'IPv4',icon:'hash',pattern:'\\b(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\b',flags:'g'},
       {id:'date',name:'Даты',icon:'clock',pattern:'\\b(?:\\d{4}-\\d{2}-\\d{2}|\\d{2}[./]\\d{2}[./]\\d{4})\\b',flags:'g'},
       {id:'hex',name:'HEX-цвет',icon:'palette',pattern:'#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\\b',flags:'g'},
@@ -1562,9 +1562,9 @@ const loadText=f=>f.text().then(t=>{textIn.value=t;update();toast('Файл от
 $('#rFile',root).addEventListener('click',async()=>{const f=await pickFile('.txt,.md,.log,.csv,text/*');if(f)loadText(f)});
 bindDrop($('#rZone',root),files=>loadText(files[0]));
 update();
-)return{onFiles(files){loadText(files[0])}};
+return{onFiles(files){loadText(files[0])}};
 }
-};
+});
 /* ============ 3. DIFF ============ */
 defineTool({id:'diff',title:'Diff-чекер',short:'Сравнение текстов и кода',cat:'Текст',icon:icon('diff',20),desc:'Построчное и пословное сравнение с подсветкой добавленных, удалённых и изменённых строк. Режимы Split и Unified.',keywords:'diff сравн текст код split unified патч строк слов отличия merge',badges:[['lm','+ добавлено'],['mg','− удалено'],['cy','~ изменено']],
 mount(root,ctx){const S=k=>ctx.store.get(k);
